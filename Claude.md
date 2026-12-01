@@ -1,7 +1,7 @@
 # CLAUDE.md – Project 2: Enterprise Knowledge & Decision Intelligence Platform
 
 > Single source of truth for architecture, domain models, and system specifications.
-> Course docs this file is distilled from: `00-problem.md` · `01-prd.md` · `02-hld.md`
+> Course docs this file is distilled from: `BRD.md` · `PRD.md` · `FRD.md` · `HLD.md` · `LLD.md` · `00-problem.md` · `01-prd.md` · `02-hld.md`
 > Optional companions (create when needed): `TASKS.md` · `PLAN.md` · `SKILLS.md` · `MEMORY.md`
 
 This file is the single source of truth for building the "Enterprise Knowledge & Decision Intelligence
@@ -65,7 +65,7 @@ Non-goals for v1:
 
 Enforced by `require_role` in `backend/app/core/security.py`.
 Proof: `tests/api/test_api.py::test_auth_required_and_rbac` (a viewer gets `403` on `POST /api/v1/research`).
-Auth: JWT (demo login or Supabase). Demo user emails **[TBD]**.
+Auth: JWT (demo login or Supabase). Demo user emails: `admin@novaenterprise.io` (admin), `analyst@novaenterprise.io` (analyst), `viewer@novaenterprise.io` (viewer). Password: `demo_password`.
 
 ---
 
@@ -272,9 +272,25 @@ analyze_query → assess_complexity → decompose → route_retrieval → (retri
   → verify_evidence → synthesize_answer → verify_citations → (memory update) → END
 ```
 
-The exact 13-node list and edge set **[TBD]**: `GRAPH_NODES` in `agents/graph.py` is the authority once
-written; copy it here. `tests/.../test_graph_shape_matches_frontend_assumptions` guards the shape the UI
-renders (`docs/FRONTEND_ASSUMPTIONS.md`).
+The exact 13-node list and edge set: `GRAPH_NODES` in `agents/graph.py` is the authority:
+```python
+GRAPH_NODES = [
+    "recall_memory",
+    "analyze_query",
+    "assess_complexity",
+    "decompose",
+    "route_retrieval",
+    "execute_retrieval",
+    "collect_evidence",
+    "check_missing_evidence",
+    "corrective_retrieval",
+    "verify_evidence",
+    "synthesize_answer",
+    "verify_citations",
+    "update_memory",
+]
+```
+`tests/unit/test_langgraph_workflow_wiring.py::test_graph_shape_matches_frontend_assumptions` guards the shape the UI renders (`docs/FRONTEND_ASSUMPTIONS.md`).
 
 Rules:
 - Every node is wrapped in `tracer.node(...)`, returns a **partial** state dict, and never lets telemetry raise.
@@ -487,16 +503,16 @@ Do not write "deployed" or "passes in CI" until it has.
 
 | Phase | Name | Status |
 |---|---|---|
-| 1 | Runtime skeleton (config, llm factory, protocols, health) | not started |
-| 2 | Persistence and demo data (models, seed `sample_data/`) | not started |
-| 3 | Identity and request guards (JWT, RBAC, request-id, rate limit, audit) | not started |
-| 4 | Ingestion (parse, chunk, extract, vector + DB + graph) | not started |
-| 5 | Retrieval paths (hybrid, SQL + validator, graph traversals) | not started |
+| 1 | Runtime skeleton (config, llm factory, protocols, health) | complete ✅ |
+| 2 | Persistence and demo data (models, seed `sample_data/`) | complete ✅ |
+| 3 | Identity and request guards (JWT, RBAC, request-id, rate limit, audit) | complete ✅ |
+| 4 | Ingestion (P5-1, P5-2, P5-3, P5-4 complete ✅; parse, chunk, extract, ingest API ready) | complete ✅ |
+| 5 | Retrieval paths (P6-1 complete ✅; shared Evidence shape and locators ready) | in progress ⏳ |
 | 6 | Rules and guardrails (`rules.py`, injection handling) | not started |
 | 7 | Research workflow (13 nodes, corrective loop, verification) | not started |
 | 8 | Research API (202 + background task + polling + events) | not started |
 | 9 | Memory (four scopes) | not started |
-| 10 | Documents, graph and approval APIs | not started |
+| 10 | Documents, graph and approval APIs (Phase 4 browse routes complete ✅) | in progress ⏳ |
 | 11 | Frontend (search, research, knowledge graph, documents) | not started |
 | 12 | Evaluation and delivery | not started |
 
@@ -508,8 +524,9 @@ Phase boundaries are proposed from the dependency order in this file; adjust and
 
 - The source docs reference `05-rag.md`, `06-tools.md` and `16-observability.md` and a `README.md`, none of
   which were supplied. Tool design, memory scopes and observability details are **[TBD]**.
-- The 13 node names, the memory scope names, graph node/edge types, chunking parameters, demo user
-  emails, and the full env var list are not in the supplied docs. Fill them in as the code is written.
+- The 13 node names, the memory scope names, graph node/edge types, chunking parameters, and demo user
+  emails are not in the supplied docs. Fill them in as the code is written. Full environment variable definitions
+  and defaults are codified in `backend/app/core/config.py` (P1-1).
 - `agents/nodes/` names in section 3.1 come from the PRD; `GRAPH_NODES` is the authority for the final list.
 - PRD says "70 chunks / 85 nodes / 260 edges" for the in-memory run; treat these as observed values, not
   requirements.

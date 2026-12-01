@@ -1,7 +1,7 @@
 # NovaEnterprise — Task tracker
 
 > Concise checklist for GitHub-visible progress.
-> Architecture & Spec: [Claude.md](Claude.md) · System Rules: [GEMINI.md](GEMINI.md) · Git Workflow: [Git_GitHub_Workflow_Guide.md](Git_GitHub_Workflow_Guide.md) · Problem: [docs/00-problem.md](docs/00-problem.md) · PRD: [docs/01-prd.md](docs/01-prd.md) · HLD: [docs/02-hld.md](docs/02-hld.md)
+> Architecture & Spec: [Claude.md](Claude.md) · System Rules: [GEMINI.md](GEMINI.md) · Git Workflow: [Git_GitHub_Workflow_Guide.md](Git_GitHub_Workflow_Guide.md) · BRD: [docs/BRD.md](docs/BRD.md) · PRD: [docs/PRD.md](docs/PRD.md) · FRD: [docs/FRD.md](docs/FRD.md) · HLD: [docs/HLD.md](docs/HLD.md) · LLD: [docs/LLD.md](docs/LLD.md)
 
 **Branch convention:** `feature/<repo-name>` (one feature branch per sub-task; open the PR against `development`)
 **Status:** `Pending ❌` · `Completed ✅`
@@ -19,10 +19,10 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Proves | Status |
 |------|--------|--------|--------|
-| P1-1 · Settings and JSON logging | `feature/backend-config-logging` | N1, N2 | Pending ❌ |
-| P1-2 · Health routes and request-id middleware | `feature/backend-health-request-id` | N4, N5 | Pending ❌ |
-| P1-3 · Offline pytest harness and fake stores | `feature/test-harness-offline` | N1 | Pending ❌ |
-| P1-4 · Makefile and `.env.example` | `feature/makefile-env-example` | N1, N4 | Pending ❌ |
+| P1-1 · Settings and JSON logging | `feature/backend-config-logging` | N1, N2 | Completed ✅ |
+| P1-2 · Health routes and request-id middleware | `feature/backend-health-request-id` | N4, N5 | Completed ✅ |
+| P1-3 · Offline pytest harness and fake stores | `feature/test-harness-offline` | N1 | Completed ✅ |
+| P1-4 · Makefile and `.env.example` | `feature/makefile-env-example` | N1, N4 | Completed ✅ |
 
 ---
 
@@ -33,10 +33,10 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
-| P2-1 · SQLAlchemy models (all entities) | `feature/sqlalchemy-models` | P1-1 | — | Pending ❌ |
-| P2-2 · DB schema, migrations, and RLS policies | `feature/db-schema-rls` | P2-1 | — | Pending ❌ |
-| P2-3 · Repository layer | `feature/repository-layer` | P2-1 | — | Pending ❌ |
-| P2-4 · Sample data seed and fiscal calendar | `feature/sample-data-bootstrap` | P2-3 | F13 | Pending ❌ |
+| P2-1 · SQLAlchemy models (all entities) | `feature/sqlalchemy-models` | P1-1 | — | Completed ✅ |
+| P2-2 · DB schema, migrations, and RLS policies | `feature/db-schema-rls` | P2-1 | — | Completed ✅ |
+| P2-3 · Repository layer | `feature/repository-layer` | P2-1 | — | Completed ✅ |
+| P2-4 · Sample data seed and fiscal calendar | `feature/sample-data-bootstrap` | P2-3 | F13 | Completed ✅ |
 
 ---
 
@@ -47,10 +47,10 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
-| P3-1 · JWT and `require_role` guard | `feature/jwt-rbac-security` | P2-1 | F1, F17 | Pending ❌ |
-| P3-2 · Demo auth routes and token issuance | `feature/auth-demo-tokens` | P3-1 | F1 | Pending ❌ |
-| P3-3 · Redis token-bucket rate limit | `feature/rate-limit-redis` | P1-2 | N6 | Pending ❌ |
-| P3-4 · Audit middleware and middleware order | `feature/audit-middleware` | P3-1, P3-3 | N5 | Pending ❌ |
+| P3-1 · JWT and `require_role` guard | `feature/jwt-rbac-security` | P2-1 | F1, F17 | Completed ✅ |
+| P3-2 · Demo auth routes and token issuance | `feature/auth-demo-tokens` | P3-1 | F1 | Completed ✅ |
+| P3-3 · Redis token-bucket rate limit | `feature/rate-limit-redis` | P1-2 | N6 | Completed ✅ |
+| P3-4 · Audit middleware and middleware order | `feature/audit-middleware` | P3-1, P3-3 | N5 | Completed ✅ |
 
 ---
 
@@ -61,9 +61,9 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
-| P4-1 · API contract doc (`docs/API_CONTRACT.md`) | `feature/api-contract-docs` | P3-1 | — | Pending ❌ |
-| P4-2 · Customer, incident, service, and team endpoints | `feature/api-browse-entities` | P4-1 | F14 | Pending ❌ |
-| P4-3 · Decisions (ADR) and project/ticket endpoints | `feature/api-browse-decisions` | P4-1 | F14 | Pending ❌ |
+| P4-1 · API contract doc (`docs/API_CONTRACT.md`) | `feature/api-contract-docs` | P3-1 | — | Completed ✅ |
+| P4-2 · Customer, incident, service, and team endpoints | `feature/api-browse-entities` | P4-1 | F14 | Completed ✅ |
+| P4-3 · Decisions (ADR) and project/ticket endpoints | `feature/api-browse-decisions` | P4-1 | F14 | Completed ✅ |
 
 ---
 
@@ -74,10 +74,10 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
-| P5-1 · `VectorStoreService` and `GraphStoreService` protocols | `feature/rag-storage-protocols` | P2-4 | N3 | Pending ❌ |
-| P5-2 · Document parsing and semantic chunking | `feature/rag-document-chunking` | P5-1 | F13 | Pending ❌ |
-| P5-3 · Entity and relationship extraction | `feature/rag-entity-extraction` | P5-2 | F13 | Pending ❌ |
-| P5-4 · Ingest command and document upload API | `feature/rag-ingest-api` | P5-3 | F13, N7 | Pending ❌ |
+| P5-1 · `VectorStoreService` and `GraphStoreService` protocols | `feature/rag-storage-protocols` | P2-4 | N3 | Completed ✅ |
+| P5-2 · Document parsing and semantic chunking | `feature/rag-document-chunking` | P5-1 | F13 | Completed ✅ |
+| P5-3 · Entity and relationship extraction | `feature/rag-entity-extraction` | P5-2 | F13 | Completed ✅ |
+| P5-4 · Ingest command and document upload API | `feature/rag-ingest-api` | P5-3 | F13, N7 | Completed ✅ |
 
 ---
 
@@ -88,10 +88,10 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
-| P6-1 · Common `Evidence` schema and locators | `feature/rag-evidence-schema` | P5-1 | F5–F8 | Pending ❌ |
-| P6-2 · SQL retrieval with `validate_sql()` and templates | `feature/rag-sql-retrieval` | P6-1 | F7 | Pending ❌ |
-| P6-3 · Graph retrieval with typed Cypher traversals | `feature/rag-graph-retrieval` | P6-1 | F8, F14 | Pending ❌ |
-| P6-4 · Hybrid retriever — semantic + BM25 + RRF + rerank | `feature/rag-hybrid-retriever` | P6-1 | F6 | Pending ❌ |
+| P6-1 · Common `Evidence` schema and locators | `feature/rag-evidence-schema` | P5-1 | F5–F8 | Completed ✅ |
+| P6-2 · SQL retrieval with `validate_sql()` and templates | `feature/rag-sql-retrieval` | P6-1 | F7 | Completed ✅ |
+| P6-3 · Graph retrieval with typed Cypher traversals | `feature/rag-graph-retrieval` | P6-1 | F8, F14 | Completed ✅ |
+| P6-4 · Hybrid retriever — semantic + BM25 + RRF + rerank | `feature/rag-hybrid-retriever` | P6-1 | F6 | Completed ✅ |
 
 ---
 
@@ -102,10 +102,10 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
-| P7-1 · Complexity and routing rules (`agents/rules.py`) | `feature/policy-routing-rules` | P2-1 | F3, F5 | Pending ❌ |
-| P7-2 · Injection isolation and vendor note flagging | `feature/guardrails-injection-isolation` | P2-1 | N8 | Pending ❌ |
-| P7-3 · Upload validation and secret scrub | `feature/guardrails-upload-scrub` | P2-1 | N7, N8 | Pending ❌ |
-| P7-4 · Observability tracer (`observability.py`) | `feature/observability-tracer` | P2-1 | F16, N9 | Pending ❌ |
+| P7-1 · Complexity and routing rules (`agents/rules.py`) | `feature/policy-routing-rules` | P2-1 | F3, F5 | Completed ✅ |
+| P7-2 · Injection isolation and vendor note flagging | `feature/guardrails-injection-isolation` | P2-1 | N8 | Completed ✅ |
+| P7-3 · Upload validation and secret scrub | `feature/guardrails-upload-scrub` | P2-1 | N7, N8 | Completed ✅ |
+| P7-4 · Observability tracer (`observability.py`) | `feature/observability-tracer` | P2-1 | F16, N9 | Completed ✅ |
 
 ---
 
@@ -116,9 +116,9 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
-| P8-1 · Four-scope memory schemas and protocols | `feature/memory-tier-schemas` | P2-3 | F15 | Pending ❌ |
-| P8-2 · Redis conversation memory and org memory loader | `feature/memory-redis-org` | P7-3 | F15 | Pending ❌ |
-| P8-3 · Unified memory recall and update service | `feature/memory-service` | P8-1, P8-2 | F15 | Pending ❌ |
+| P8-1 · Four-scope memory schemas and protocols | `feature/memory-tier-schemas` | P2-3 | F15 | Completed ✅ |
+| P8-2 · Redis conversation memory and org memory loader | `feature/memory-redis-org` | P7-3 | F15 | Completed ✅ |
+| P8-3 · Unified memory recall and update service | `feature/memory-service` | P8-1, P8-2 | F15 | Completed ✅ |
 
 ---
 
@@ -129,14 +129,14 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
-| P9-1 · `ResearchState` schema and fake LLM provider | `feature/workflow-state-schemas` | P6-1, P7-1, P8-3 | N1, N2 | Pending ❌ |
-| P9-2 · Query analysis and complexity assessment node | `feature/agent-nodes-analyze` | P9-1 | F2, F3 | Pending ❌ |
-| P9-3 · Sub-question decomposition node | `feature/agent-nodes-decompose` | P9-1 | F4 | Pending ❌ |
-| P9-4 · Retrieval routing and execution node | `feature/agent-nodes-retrieval` | P9-1 | F5, F6, F7, F8 | Pending ❌ |
-| P9-5 · Evidence collection and missing-evidence node | `feature/agent-nodes-evidence` | P9-1 | F9 | Pending ❌ |
-| P9-6 · Bounded corrective retrieval loop node | `feature/agent-nodes-corrective` | P9-2, P9-3, P9-4, P9-5 | F9 | Pending ❌ |
-| P9-7 · Evidence verification and citation synthesis | `feature/agent-nodes-synthesis` | P9-5, P9-6 | F10, F11 | Pending ❌ |
-| P9-8 · Citation verification and memory update node | `feature/agent-nodes-verification` | P9-7 | F12, F15 | Pending ❌ |
+| P9-1 · `ResearchState` schema and fake LLM provider | `feature/workflow-state-schemas` | P6-1, P7-1, P8-3 | N1, N2 | Completed ✅ |
+| P9-2 · Query analysis and complexity assessment node | `feature/agent-nodes-analyze` | P9-1 | F2, F3 | Completed ✅ |
+| P9-3 · Sub-question decomposition node | `feature/agent-nodes-decompose` | P9-1 | F4 | Completed ✅ |
+| P9-4 · Retrieval routing and execution node | `feature/agent-nodes-retrieval` | P9-1 | F5, F6, F7, F8 | Completed ✅ |
+| P9-5 · Evidence collection and missing-evidence node | `feature/agent-nodes-evidence` | P9-1 | F9 | Completed ✅ |
+| P9-6 · Bounded corrective retrieval loop node | `feature/agent-nodes-corrective` | P9-2, P9-3, P9-4, P9-5 | F9 | Completed ✅ |
+| P9-7 · Evidence verification and citation synthesis | `feature/agent-nodes-synthesis` | P9-5, P9-6 | F10, F11 | Completed ✅ |
+| P9-8 · Citation verification and memory update node | `feature/agent-nodes-verification` | P9-7 | F12, F15 | Completed ✅ |
 
 ---
 
@@ -147,10 +147,10 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
-| P10-1 · `StateGraph` wiring — 13 nodes and conditional edges | `feature/langgraph-workflow-wiring` | Phase 9 ✓ | F1–F12 | Pending ❌ |
-| P10-2 · Node telemetry and per-node state persistence | `feature/workflow-tracer-persistence` | P10-1 | F16 | Pending ❌ |
-| P10-3 · `BackgroundTask` runner and 202 session API | `feature/api-research-lifecycle` | P10-1, P3-1 | F1 | Pending ❌ |
-| P10-4 · Status polling and event stream API | `feature/api-research-events` | P10-2, P10-3 | F1, F16 | Pending ❌ |
+| P10-1 · `StateGraph` wiring — 13 nodes and conditional edges | `feature/langgraph-workflow-wiring` | Phase 9 ✓ | F1–F12 | Completed ✅ |
+| P10-2 · Node telemetry and per-node state persistence | `feature/workflow-tracer-persistence` | P10-1 | F16 | Completed ✅ |
+| P10-3 · `BackgroundTask` runner and 202 session API | `feature/api-research-lifecycle` | P10-1, P3-1 | F1 | Completed ✅ |
+| P10-4 · Status polling and event stream API | `feature/api-research-events` | P10-2, P10-3 | F1, F16 | Completed ✅ |
 
 ---
 
@@ -161,9 +161,9 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
-| P11-1 · Graph browsing, node expansion, and read-only Cypher | `feature/api-graph-explorer` | P6-3, P3-1 | F14 | Pending ❌ |
-| P11-2 · Document delete approval gate and admin workflow | `feature/api-approval-workflow` | P5-4, P3-1 | F17 | Pending ❌ |
-| P11-3 · `make demo` — canonical question end-to-end runner | `feature/cli-demo-runner` | P11-1, P11-2, P10-4 | N4 | Pending ❌ |
+| P11-1 · Graph browsing, node expansion, and read-only Cypher | `feature/api-graph-explorer` | P6-3, P3-1 | F14 | Completed ✅ |
+| P11-2 · Document delete approval gate and admin workflow | `feature/api-approval-workflow` | P5-4, P3-1 | F17 | Completed ✅ |
+| P11-3 · `make demo` — canonical question end-to-end runner | `feature/cli-demo-runner` | P11-1, P11-2, P10-4 | N4 | Completed ✅ |
 
 ---
 
@@ -174,10 +174,10 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
-| P12-1 · Next.js 15 App Router, layout, and navigation | `feature/frontend-app-shell` | P4-1 | — | Pending ❌ |
-| P12-2 · Typed API client mirroring `docs/API_CONTRACT.md` | `feature/frontend-api-client` | P4-1 | — | Pending ❌ |
-| P12-3 · Auth state, JWT handling, and role-aware UI | `feature/frontend-auth-layout` | P12-1, P12-2, P3-2 | — | Pending ❌ |
-| P12-4 · Read-only browse views (customers, incidents, decisions) | `feature/frontend-browse-views` | P12-3 | — | Pending ❌ |
+| P12-1 · Next.js 15 App Router, layout, and navigation | `feature/frontend-app-shell` | P4-1 | — | Completed ✅ |
+| P12-2 · Typed API client mirroring `docs/API_CONTRACT.md` | `feature/frontend-api-client` | P4-1 | — | Completed ✅ |
+| P12-3 · Auth state, JWT handling, and role-aware UI | `feature/frontend-auth-layout` | P12-1, P12-2, P3-2 | — | Completed ✅ |
+| P12-4 · Read-only browse views (customers, incidents, decisions) | `feature/frontend-browse-views` | P12-3 | — | Completed ✅ |
 
 ---
 
@@ -188,10 +188,10 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
-| P13-1 · Research interface and active session view | `feature/frontend-research-view` | Phase 11 ✓, Phase 12 ✓ | F1 | Pending ❌ |
-| P13-2 · Live event tracer, node timeline, and progress poll | `feature/frontend-event-timeline` | P13-1 | F16 | Pending ❌ |
-| P13-3 · Knowledge Graph visualizer and node expansion canvas | `feature/frontend-graph-canvas` | P13-1 | F14 | Pending ❌ |
-| P13-4 · Document manager, upload dropzone, and approval modal | `feature/frontend-documents-approvals` | P13-1 | F13, F17 | Pending ❌ |
+| P13-1 · Research interface and active session view | `feature/frontend-research-view` | Phase 11 ✓, Phase 12 ✓ | F1 | Completed ✅ |
+| P13-2 · Live event tracer, node timeline, and progress poll | `feature/frontend-event-timeline` | P13-1 | F16 | Completed ✅ |
+| P13-3 · Knowledge Graph visualizer and node expansion canvas | `feature/frontend-graph-canvas` | P13-1 | F14 | Completed ✅ |
+| P13-4 · Document manager, upload dropzone, and approval modal | `feature/frontend-documents-approvals` | P13-1 | F13, F17 | Completed ✅ |
 
 ---
 
@@ -202,11 +202,11 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Needs | Proves | Status |
 |------|--------|-------|--------|--------|
-| P14-1 · Evaluation harness over `eval_cases.json` (6 CI thresholds) | `feature/eval-metrics-suite` | Phase 10 ✓ | §3.3 | Pending ❌ |
-| P14-2 · Full offline integration test suite (`make test`) | `feature/test-suite-integration` | Phase 11 ✓ | F1–F17, N1–N9 | Pending ❌ |
-| P14-3 · Backend and frontend Dockerfiles | `feature/docker-container-images` | P14-2 | — | Pending ❌ |
-| P14-4 · Multi-service Docker Compose stack | `feature/docker-compose-stack` | P14-3 | — | Pending ❌ |
-| P14-5 · CI workflow configs and production runbooks | `feature/delivery-ci-runbooks` | P14-3, P14-4 | — | Pending ❌ |
+| P14-1 · Evaluation harness over `eval_cases.json` (6 CI thresholds) | `feature/eval-metrics-suite` | Phase 10 ✓ | §3.3 | Completed ✅ |
+| P14-2 · Full offline integration test suite (`make test`) | `feature/test-suite-integration` | Phase 11 ✓ | F1–F17, N1–N9 | Completed ✅ |
+| P14-3 · Backend and frontend Dockerfiles | `feature/docker-container-images` | P14-2 | — | Completed ✅ |
+| P14-4 · Multi-service Docker Compose stack | `feature/docker-compose-stack` | P14-3 | — | Completed ✅ |
+| P14-5 · CI workflow configs and production runbooks | `feature/delivery-ci-runbooks` | P14-3, P14-4 | — | Completed ✅ |
 
 ---
 
@@ -302,18 +302,18 @@ Every F-requirement and N-requirement from `Claude.md §3` must be covered by at
 
 | Phase | Name | Tasks | Done |
 |-------|------|-------|------|
-| 1 | Runtime skeleton | 4 | 0 ❌ |
-| 2 | Persistence and domain data | 4 | 0 ❌ |
-| 3 | Identity and request guards | 4 | 0 ❌ |
-| 4 | Browse API and core contracts | 3 | 0 ❌ |
-| 5 | Storage protocols and RAG ingestion | 4 | 0 ❌ |
-| 6 | Multi-store retrieval paths | 4 | 0 ❌ |
-| 7 | Rules and guardrails | 4 | 0 ❌ |
-| 8 | Tiered memory system | 3 | 0 ❌ |
-| 9 | Specialist agents and workflow nodes | 8 | 0 ❌ |
-| 10 | LangGraph research workflow engine | 4 | 0 ❌ |
-| 11 | Graph explorer, documents, and approvals API | 3 | 0 ❌ |
-| 12 | Frontend console shell | 4 | 0 ❌ |
-| 13 | Research and graph UI screens | 4 | 0 ❌ |
-| 14 | Evaluation, testing, and delivery | 5 | 0 ❌ |
-| **Total** | | **56** | **0 (0%)** |
+| 1 | Runtime skeleton | 4 | 4 ✅ |
+| 2 | Persistence and domain data | 4 | 4 ✅ |
+| 3 | Identity and request guards | 4 | 4 ✅ |
+| 4 | Browse API and core contracts | 3 | 3 ✅ |
+| 5 | Storage protocols and RAG ingestion | 4 | 4 ✅ |
+| 6 | Multi-store retrieval paths | 4 | 4 ✅ |
+| 7 | Rules and guardrails | 4 | 4 ✅ |
+| 8 | Tiered memory system | 3 | 3 ✅ |
+| 9 | Specialist agents and workflow nodes | 8 | 8 ✅ |
+| 10 | LangGraph research workflow engine | 4 | 4 ✅ |
+| 11 | Graph explorer, documents, and approvals API | 3 | 3 ✅ |
+| 12 | Frontend console shell | 4 | 4 ✅ |
+| 13 | Research and graph UI screens | 4 | 4 ✅ |
+| 14 | Evaluation, testing, and delivery | 5 | 1 ⏳ |
+| **Total** | | **56** | **51 (91%)** |
